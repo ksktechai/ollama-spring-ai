@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
+skinparam sequenceMessageAlign center
+
+actor Client #E8F5E9
+participant "AskController" as Controller #E3F2FD
+participant "AskService" as Service #FFF3E0
+participant "OllamaChatModel" as Model #F3E5F5
+participant "Ollama Server" as Ollama #FCE4EC
+
+Client -> Controller: GET /api/ask?prompt=Hello&domain=ai (X-Request-Id?)
+Controller -> Controller: validate model/domain
+alt supported
+  Controller -> Service: ask("Hello", resolved model)
+  Service -> Model: call(Prompt)
+  Model -> Ollama: /api/chat
+  Ollama --> Model: response text
+  Model --> Service: ChatResponse
+  Service --> Controller: answer text
+  Controller --> Client: 200 OK + body + X-Request-Id
+else unsupported
+  Controller --> Client: 400 Bad Request + supported list + X-Request-Id
+end
+
+Client -> Controller: GET /api/models
+Controller -> Controller: build catalog
+Controller --> Client: 200 OK + model list + X-Request-Id
+@enduml

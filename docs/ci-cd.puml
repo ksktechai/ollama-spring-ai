@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam ParticipantPadding 20
+skinparam BoxPadding 10
+skinparam ArrowColor #1F3A5F
+skinparam sequenceMessageAlign center
+
+actor Developer #E8F5E9
+participant "GitHub Repo" as Repo #E3F2FD
+participant "GitHub Actions" as Actions #FFF3E0
+participant "Gradle Build" as Gradle #E0F2F1
+participant "Artifacts" as Artifacts #F3E5F5
+
+Developer -> Repo: git push (main/develop)
+Repo -> Actions: Trigger CI workflow
+Actions -> Gradle: ./gradlew clean test\n jacocoTestReport\n jacocoTestCoverageVerification
+Gradle --> Actions: build + coverage results
+Actions -> Artifacts: Upload test results\nUpload coverage reports
+Artifacts --> Actions: Stored artifacts
+Actions --> Repo: Status checks
+@enduml

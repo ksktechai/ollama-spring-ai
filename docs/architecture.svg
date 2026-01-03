@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="260" viewBox="0 0 980 260">
+  <rect width="100%" height="100%" fill="#ffffff" />
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1F3A5F" />
+    </marker>
+  </defs>
+
+  <rect x="30" y="90" width="160" height="80" rx="8" fill="#E8F5E9" stroke="#1B5E20" />
+  <text x="110" y="125" text-anchor="middle" font-family="Arial" font-size="14" fill="#1B5E20">Client / Curl</text>
+
+  <rect x="230" y="90" width="220" height="80" rx="8" fill="#E3F2FD" stroke="#0D47A1" />
+  <text x="340" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#0D47A1">AskController</text>
+  <text x="340" y="135" text-anchor="middle" font-family="Arial" font-size="12" fill="#0D47A1">GET /api/ask, /api/models</text>
+
+  <rect x="480" y="30" width="200" height="70" rx="8" fill="#F1F8E9" stroke="#33691E" />
+  <text x="580" y="60" text-anchor="middle" font-family="Arial" font-size="12" fill="#33691E">ModelCatalogService</text>
+
+  <rect x="480" y="150" width="150" height="80" rx="8" fill="#FFF3E0" stroke="#E65100" />
+  <text x="555" y="185" text-anchor="middle" font-family="Arial" font-size="13" fill="#E65100">AskService</text>
+
+  <rect x="700" y="150" width="220" height="80" rx="8" fill="#F3E5F5" stroke="#4A148C" />
+  <text x="810" y="175" text-anchor="middle" font-family="Arial" font-size="13" fill="#4A148C">Ollama Server</text>
+  <text x="810" y="195" text-anchor="middle" font-family="Arial" font-size="12" fill="#4A148C">127.0.0.1:11434</text>
+
+  <line x1="190" y1="130" x2="230" y2="130" stroke="#1F3A5F" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="450" y1="120" x2="480" y2="70" stroke="#1F3A5F" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="450" y1="140" x2="480" y2="190" stroke="#1F3A5F" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="630" y1="190" x2="700" y2="190" stroke="#1F3A5F" stroke-width="2" marker-end="url(#arrow)" />
+</svg>

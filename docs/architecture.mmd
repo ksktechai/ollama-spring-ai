@@ -1,0 +1,24 @@
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#E3F2FD", "primaryTextColor": "#0D1B2A", "primaryBorderColor": "#1F3A5F", "lineColor": "#1F3A5F", "tertiaryColor": "#FFF3E0"}}}%%
+flowchart LR
+  client[Client / Curl]
+  controller[AskController\nGET /api/ask, /api/models]
+  catalog[ModelCatalogService]
+  service[AskService]
+  ollama[Ollama Server\n127.0.0.1:11434]
+
+  client --> controller
+  controller --> catalog
+  controller --> service
+  service --> ollama
+
+  classDef clientStyle fill:#E8F5E9,stroke:#1B5E20,color:#1B5E20;
+  classDef controllerStyle fill:#E3F2FD,stroke:#0D47A1,color:#0D47A1;
+  classDef catalogStyle fill:#F1F8E9,stroke:#33691E,color:#33691E;
+  classDef serviceStyle fill:#FFF3E0,stroke:#E65100,color:#E65100;
+  classDef ollamaStyle fill:#F3E5F5,stroke:#4A148C,color:#4A148C;
+
+  class client clientStyle;
+  class controller controllerStyle;
+  class catalog catalogStyle;
+  class service serviceStyle;
+  class ollama ollamaStyle;
